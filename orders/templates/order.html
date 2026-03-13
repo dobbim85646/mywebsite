@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    /* حاوية النموذج */
+    .form-container {
+        max-width: 600px;
+        margin: 0 auto 50px auto;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(15px);
+        padding: 40px;
+        border-radius: 25px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        animation: fadeInUp 0.8s ease;
+    }
+
+    .form-header {
+        margin-bottom: 30px;
+    }
+
+    .form-header h1 {
+        font-size: 2.5rem;
+        background: linear-gradient(45deg, #00c3ff, #ffffff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 10px;
+    }
+
+    .form-header p {
+        color: #aaa;
+        font-size: 1rem;
+    }
+
+    /* تحسين الحقول */
+    .form-group {
+        text-align: right;
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        margin-right: 10px;
+        font-weight: 600;
+        color: #00c3ff;
+        font-size: 0.9rem;
+    }
+
+    input, select, textarea {
+        width: 100% !important; /* لضمان التوافق مع base.html */
+        background: rgba(255, 255, 255, 0.07) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        color: white !important;
+        padding: 15px !important;
+        font-size: 1rem !important;
+        transition: all 0.3s ease !important;
+    }
+
+    input:focus, select:focus, textarea:focus {
+        background: rgba(255, 255, 255, 0.12) !important;
+        border-color: #00c3ff !important;
+        box-shadow: 0 0 15px rgba(0, 195, 255, 0.2) !important;
+        transform: scale(1.01);
+    }
+
+    textarea {
+        height: 120px;
+        resize: vertical;
+    }
+
+    /* تحسين الزر */
+    .submit-btn {
+        width: 100%;
+        padding: 15px !important;
+        font-size: 1.2rem !important;
+        font-weight: 800 !important;
+        margin-top: 10px;
+        letter-spacing: 1px;
+    }
+
+    /* أيقونات بجانب الحقول (اختياري - جمالي) */
+    .input-wrapper {
+        position: relative;
+    }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* تحسين مظهر القائمة المنسدلة في المتصفحات */
+    option {
+        background: #203a43;
+        color: white;
+    }
+</style>
+
+<div class="form-container">
+    <div class="form-header">
+        <h1>ابدأ مشروعك الآن</h1>
+        <p>املأ البيانات أدناه وسنتواصل معك خلال 24 ساعة لمناقشة التفاصيل.</p>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label>الاسم الكامل</label>
+            <input name="name" type="text" placeholder="مثال: محمد أحمد" required>
+        </div>
+
+        <div class="form-group">
+            <label>البريد الإلكتروني</label>
+            <input name="email" type="email" placeholder="name@example.com" required>
+        </div>
+
+        <div class="form-group">
+            <label>باقة الخدمة</label>
+            <select name="package" required>
+                <option value="" disabled selected>اختر الباقة المناسبة</option>
+                <option value="basic">الباقة الاقتصادية (30$)</option>
+                <option value="pro">الباقة الاحترافية (120$)</option>
+                <option value="custom">مشروع مخصص / غير ذلك</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>نوع الموقع</label>
+            <select name="website_type" required>
+                <option value="" disabled selected>ما الذي تريد بناءه؟</option>
+                <option value="business">موقع شركة / أعمال</option>
+                <option value="store">متجر إلكتروني</option>
+                <option value="blog">مدونة شخصية</option>
+                <option value="landing">صفحة هبوط (Landing Page)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>تفاصيل المشروع</label>
+            <textarea name="description" placeholder="اشرح لنا فكرتك باختصار، أو المميزات التي تحتاجها..."></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">إرسال الطلب 🚀</button>
+    </form>
+</div>
+
+<p style="color: #888; font-size: 0.9rem;">
+    بإرسالك الطلب، أنت توافق على <a href="#" style="color: #00c3ff;">شروط الخدمة</a> الخاصة بنا.
+</p>
+
+{% endblock %}

@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    /* تنسيقات قسم الترحيب */
+    .hero-section {
+        width: 100%;
+        margin-bottom: 60px;
+        animation: fadeInDown 1s ease;
+    }
+    
+    .hero-title {
+        font-size: 3.5rem;
+        margin-bottom: 15px;
+        /* تدرج لوني للنص */
+        background: linear-gradient(45deg, #00c3ff, #ffffff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 800;
+    }
+    
+    .hero-text {
+        font-size: 1.2rem;
+        color: #d1d1d1;
+        margin-bottom: 30px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.6;
+    }
+    
+    .cta-button {
+        padding: 15px 40px;
+        font-size: 1.2rem;
+        border-radius: 30px;
+    }
+
+    /* تنسيقات قسم المميزات */
+    .features-section {
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    .section-title {
+        font-size: 2.2rem;
+        margin-bottom: 40px;
+        position: relative;
+        display: inline-block;
+        color: #ffffff;
+    }
+
+    /* خط تزييني تحت العنوان */
+    .section-title::after {
+        content: '';
+        width: 60px;
+        height: 4px;
+        background: #00c3ff;
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 2px;
+    }
+
+    /* تنسيق محتوى البطاقات */
+    .card-icon {
+        font-size: 3.5rem;
+        margin-bottom: 15px;
+        display: block;
+    }
+    
+    .card h3 {
+        color: #00c3ff;
+        margin-bottom: 15px;
+        font-size: 1.4rem;
+        font-weight: 800;
+    }
+    
+    .card p {
+        color: #e0e0e0;
+        line-height: 1.7;
+        font-size: 0.95rem;
+    }
+    
+    /* حركة الظهور */
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<div class="hero-section">
+    <h1 class="hero-title">شركة تطوير المواقع</h1>
+    <p class="hero-text">نصنع لك واجهة رقمية متكاملة.. مواقع احترافية، سريعة، ومصممة خصيصاً لتلبية طموحات الشركات والأفراد وزيادة المبيعات.</p>
+    
+    <a href="/pricing/" style="text-decoration: none;">
+        <button class="cta-button">🚀 ابدأ مشروعك الآن</button>
+    </a>
+</div>
+
+<div class="features-section">
+    <h2 class="section-title">لماذا تختارنا؟</h2>
+    
+    <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 30px;">
+        
+        <div class="card">
+            <span class="card-icon">🎨</span>
+            <h3>تصميم احترافي</h3>
+            <p>نقدم تصاميم عصرية وجذابة تعكس هوية علامتك التجارية وتضمن تجربة مستخدم استثنائية لزوارك.</p>
+        </div>
+        
+        <div class="card">
+            <span class="card-icon">⚡</span>
+            <h3>سرعة وأداء</h3>
+            <p>مواقعنا مبرمجة بأحدث التقنيات لضمان سرعة التحميل وتوافقها التام مع جميع الأجهزة والشاشات.</p>
+        </div>
+        
+        <div class="card">
+            <span class="card-icon">🛠️</span>
+            <h3>دعم مستمر</h3>
+            <p>لا تنتهي مهمتنا عند التسليم؛ بل نبقى معك لتقديم الدعم الفني والصيانة لضمان استقرار موقعك.</p>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    /* حاوية المحتوى الرئيسي */
+    .about-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px 20px;
+        animation: fadeIn 1s ease-out;
+    }
+
+    .about-header h1 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        background: linear-gradient(45deg, #00c3ff, #ffffff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 800;
+    }
+
+    .about-lead {
+        font-size: 1.3rem;
+        line-height: 1.8;
+        color: #e0e0e0;
+        margin-bottom: 50px;
+    }
+
+    /* شبكة القيم والرؤية */
+    .vision-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 40px;
+    }
+
+    .vision-item {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        padding: 30px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: transform 0.3s ease;
+    }
+
+    .vision-item:hover {
+        transform: translateY(-5px);
+        border-color: #00c3ff;
+    }
+
+    .vision-item h3 {
+        color: #00c3ff;
+        margin-bottom: 15px;
+        font-size: 1.4rem;
+    }
+
+    .vision-item p {
+        font-size: 0.95rem;
+        color: #bdc3c7;
+        line-height: 1.6;
+    }
+
+    /* قسم الأرقام */
+    .stats-section {
+        margin-top: 60px;
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        gap: 30px;
+        background: rgba(0, 195, 255, 0.1);
+        padding: 40px;
+        border-radius: 30px;
+    }
+
+    .stat-box h2 {
+        font-size: 2.5rem;
+        color: #fff;
+        margin-bottom: 5px;
+    }
+
+    .stat-box p {
+        color: #00c3ff;
+        font-weight: bold;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<div class="about-container">
+    <header class="about-header">
+        <h1>شغفنا هو النجاح الرقمي</h1>
+        <p class="about-lead">
+            نحن لسنا مجرد مبرمجين، بل نحن شركاؤك في النجاح. انطلقنا بفريق متخصص يجمع بين الإبداع الفني والخبرة التقنية لمساعدة الأفراد والشركات على وضع بصمة قوية وفريدة في الفضاء الرقمي الواسع.
+        </p>
+    </header>
+
+    <div class="vision-grid">
+        <div class="vision-item">
+            <h3>🎯 رؤيتنا</h3>
+            <p>أن نصبح الوجهة الأولى لكل من يبحث عن التميز التقني والجودة الفائقة في تصميم وتطوير المواقع بالوطن العربي.</p>
+        </div>
+        <div class="vision-item">
+            <h3>💎 قيمنا</h3>
+            <p>الشفافية في التعامل، الدقة في المواعيد، والالتزام بتقديم حلول برمجية مبتكرة تتجاوز توقعات عملائنا.</p>
+        </div>
+        <div class="vision-item">
+            <h3>🚀 هدفنا</h3>
+            <p>بناء منصات رقمية سريعة، آمنة، وسهلة الاستخدام تساهم بشكل مباشر في نمو أعمالك وزيادة أرباحك.</p>
+        </div>
+    </div>
+
+    <div class="stats-section">
+        <div class="stat-box">
+            <h2>+50</h2>
+            <p>مشروع منجز</p>
+        </div>
+        <div class="stat-box">
+            <h2>+40</h2>
+            <p>عميل سعيد</p>
+        </div>
+        <div class="stat-box">
+            <h2>24/7</h2>
+            <p>دعم فني</p>
+        </div>
+    </div>
+
+    <div style="margin-top: 60px;">
+        <p style="margin-bottom: 20px;">جاهز لنقل فكرتك إلى الواقع؟</p>
+        <a href="/pricing/">
+            <button style="border-radius: 50px; padding: 12px 40px;">اكتشف باقاتنا</button>
+        </a>
+    </div>
+</div>
+
+{% endblock %}

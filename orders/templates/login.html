@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    /* حاوية تسجيل الدخول المركزية */
+    .login-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 70vh;
+        animation: fadeInScale 0.6s ease-out;
+    }
+
+    .login-card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 40px;
+        border-radius: 25px;
+        width: 100%;
+        max-width: 420px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .login-card h1 {
+        font-size: 2.2rem;
+        margin-bottom: 10px;
+        font-weight: 800;
+        background: linear-gradient(45deg, #00c3ff, #ffffff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .login-card p {
+        color: #aaa;
+        font-size: 0.95rem;
+        margin-bottom: 30px;
+    }
+
+    /* تحسين الحقول مع أيقونات رمزية */
+    .input-group {
+        position: relative;
+        margin-bottom: 20px;
+        text-align: right;
+    }
+
+    .input-group label {
+        display: block;
+        margin-right: 10px;
+        margin-bottom: 8px;
+        color: #00c3ff;
+        font-weight: 600;
+        font-size: 0.85rem;
+    }
+
+    input {
+        width: 100% !important;
+        background: rgba(0, 0, 0, 0.3) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        padding: 14px 18px !important;
+        border-radius: 12px !important;
+        color: white !important;
+        font-size: 1rem !important;
+        transition: all 0.3s ease !important;
+    }
+
+    input:focus {
+        border-color: #00c3ff !important;
+        background: rgba(0, 0, 0, 0.5) !important;
+        box-shadow: 0 0 15px rgba(0, 195, 255, 0.2) !important;
+        transform: translateY(-2px);
+    }
+
+    /* تحسين زر تسجيل الدخول */
+    .login-btn {
+        width: 100%;
+        padding: 15px !important;
+        font-size: 1.1rem !important;
+        font-weight: 800 !important;
+        background: linear-gradient(45deg, #00c3ff, #0077ff) !important;
+        border-radius: 12px !important;
+        margin-top: 10px;
+        box-shadow: 0 10px 20px rgba(0, 195, 255, 0.2);
+    }
+
+    .login-btn:hover {
+        box-shadow: 0 15px 25px rgba(0, 195, 255, 0.4);
+    }
+
+    /* روابط إضافية */
+    .extra-links {
+        margin-top: 25px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.85rem;
+    }
+
+    .extra-links a {
+        color: #888;
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+
+    .extra-links a:hover {
+        color: #00c3ff;
+    }
+
+    @keyframes fadeInScale {
+        from { opacity: 0; transform: scale(0.95); }
+        to { opacity: 1; transform: scale(1); }
+    }
+</style>
+
+<div class="login-wrapper">
+    <div class="login-card">
+        <h1>مرحباً بك</h1>
+        <p>قم بتسجيل الدخول للوصول إلى لوحة التحكم</p>
+
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div class="input-group">
+                <label>اسم المستخدم</label>
+                <input type="text" name="username" placeholder="أدخل اسم المستخدم" required>
+            </div>
+
+            <div class="input-group">
+                <label>كلمة المرور</label>
+                <input type="password" name="password" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="login-btn">دخول إلى الحساب</button>
+        </form>
+
+        <div class="extra-links">
+            <a href="#">نسيت كلمة المرور؟</a>
+            <span>ليس لديك حساب؟ <a href="/job/" style="color: #00c3ff;">انضم إلينا</a></span>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

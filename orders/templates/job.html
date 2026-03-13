@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    /* حاوية نموذج التوظيف */
+    .job-container {
+        max-width: 650px;
+        margin: 0 auto 60px auto;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(15px);
+        padding: 40px;
+        border-radius: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        animation: slideUp 0.8s ease-out;
+    }
+
+    /* تسليط الضوء على عرض الأرباح */
+    .profit-badge {
+        background: linear-gradient(90deg, #ffcc00, #ff9500);
+        color: #000;
+        display: inline-block;
+        padding: 8px 20px;
+        border-radius: 50px;
+        font-weight: 800;
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+        box-shadow: 0 5px 15px rgba(255, 149, 0, 0.3);
+    }
+
+    .job-header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        background: linear-gradient(45deg, #00c3ff, #ffffff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .job-header p {
+        color: #ccc;
+        margin-bottom: 30px;
+        line-height: 1.6;
+    }
+
+    /* تنسيق الحقول */
+    .form-group {
+        text-align: right;
+        margin-bottom: 18px;
+    }
+
+    .form-group label {
+        display: block;
+        margin: 0 10px 8px 0;
+        font-weight: 600;
+        color: #00c3ff;
+        font-size: 0.9rem;
+    }
+
+    input, textarea {
+        width: 100% !important;
+        background: rgba(0, 0, 0, 0.2) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        color: white !important;
+        padding: 14px !important;
+        border-radius: 12px !important;
+        transition: all 0.3s ease !important;
+    }
+
+    input:focus, textarea:focus {
+        border-color: #00c3ff !important;
+        background: rgba(0, 0, 0, 0.4) !important;
+        box-shadow: 0 0 15px rgba(0, 195, 255, 0.2) !important;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 16px !important;
+        font-size: 1.2rem !important;
+        font-weight: 800 !important;
+        border-radius: 15px !important;
+        margin-top: 15px;
+        background: linear-gradient(45deg, #00c3ff, #0077ff) !important;
+    }
+
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(40px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<div class="job-container">
+    <div class="job-header">
+        <div class="profit-badge">💰 عرض خاص للمبدعين</div>
+        <h1>كن جزءًا من فريقنا</h1>
+        <p>نحن لا نوظفك فقط، بل نشاركك النجاح! احصل على <strong>50% من أرباح</strong> كل مشروع تقوم بإنجازه معنا.</p>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label>الاسم الكامل</label>
+            <input name="name" type="text" placeholder="أدخل اسمك الثلاثي" required>
+        </div>
+
+        <div class="form-group">
+            <label>البريد الإلكتروني</label>
+            <input name="email" type="email" placeholder="example@mail.com" required>
+        </div>
+
+        <div class="form-group">
+            <label>المهارات التقنية</label>
+            <input name="skills" type="text" placeholder="مثل: Django, React, UI/UX..." required>
+        </div>
+
+        <div class="form-group">
+            <label>رابط معرض الأعمال (Portfolio / GitHub)</label>
+            <input name="portfolio" type="url" placeholder="https://github.com/username" required>
+        </div>
+
+        <div class="form-group">
+            <label>لماذا نختارك؟ (اختياري)</label>
+            <textarea name="description" placeholder="تحدث قليلاً عن خبراتك السابقة..."></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">إرسال طلب الانضمام ✨</button>
+    </form>
+</div>
+
+<p style="color: #888; margin-bottom: 40px;">
+    سيقوم فريقنا بمراجعة ملفك وأعمالك والرد عليك في أقرب وقت ممكن.
+</p>
+
+{% endblock %}

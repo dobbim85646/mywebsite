@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WD | لتطوير المواقع</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #00c3ff;
+            --bg-dark: #0a0f1e;
+            --nav-height: 70px; /* الارتفاع النحيف المطلوب */
+            --glass-bg: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            line-height: 1.6;
+            padding-top: var(--nav-height); /* لمنع الشريط من غطاء المحتوى */
+            overflow-x: hidden;
+        }
+
+        /* --- الشريط العلوي (Navbar) --- */
+        .navbar {
+            height: var(--nav-height);
+            background: rgba(10, 15, 30, 0.9);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            text-decoration: none;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(0, 195, 255, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        /* زر التواصل السريع */
+        .btn-contact {
+            background: var(--primary-color);
+            color: #000 !important;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 800 !important;
+            box-shadow: 0 4px 15px rgba(0, 195, 255, 0.3);
+        }
+
+        /* أيقونة القائمة للجوال */
+        .menu-icon {
+            display: none;
+            cursor: pointer;
+            width: 28px;
+            transition: 0.3s;
+        }
+
+        /* --- محتوى الصفحة --- */
+        .container {
+            padding: 40px 8%;
+            min-height: 80vh;
+        }
+
+        /* --- تنسيقات الجوال (Responsive) --- */
+        @media (max-width: 992px) {
+            .navbar { padding: 0 5%; }
+            
+            .menu-icon {
+                display: block;
+                filter: invert(1);
+            }
+
+            .nav-links {
+                position: fixed;
+                top: var(--nav-height);
+                right: -100%; /* مخفية في البداية */
+                width: 280px;
+                height: calc(100vh - var(--nav-height));
+                background: rgba(10, 15, 30, 0.98);
+                flex-direction: column;
+                padding: 50px 30px;
+                transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+                border-left: 1px solid rgba(255, 255, 255, 0.1);
+                align-items: flex-start;
+                gap: 25px;
+            }
+
+            .nav-links.active {
+                right: 0; /* تظهر عند الضغط */
+            }
+
+            .nav-links a {
+                font-size: 1.2rem;
+                width: 100%;
+            }
+        }
+
+        /* أزرار وتنسيقات عامة للمحتوى */
+        button {
+            cursor: pointer;
+            border: none;
+            background: var(--primary-color);
+            color: black;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 195, 255, 0.4);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">WD</a>
+        
+        <ul class="nav-links" id="navLinks">
+            <li><a href="/">الرئيسية</a></li>
+            <li><a href="/services/">خدماتنا</a></li>
+            <li><a href="/pricing/">الباقات</a></li>
+            <li><a href="/about/">من نحن</a></li>
+            <li><a href="{% url 'job' %}">طلب وظيفة</a></li>
+            <li><a href="/order/" class="btn-contact">اطلب موقعك</a></li>
+        </ul>
+
+        <img src="https://img.icons8.com/ios-filled/50/ffffff/menu-rounded.png" 
+             class="menu-icon" 
+             onclick="toggleMenu()" 
+             id="menuBtn"
+             alt="القائمة">
+    </nav>
+
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const menuBtn = document.getElementById('menuBtn');
+            
+            navLinks.classList.toggle('active');
+            
+            // تأثير بصري بسيط للأيقونة عند الضغط
+            menuBtn.style.transform = navLinks.classList.contains('active') ? 'rotate(90deg)' : 'rotate(0deg)';
+        }
+
+        // إغلاق القائمة عند النقر على أي رابط (مفيد في صفحات الصفحة الواحدة)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
